@@ -25,7 +25,7 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 2rem 1rem 4rem;
+  padding: 2rem 1.5rem 4rem;
   position: relative;
   overflow-x: hidden;
 }
@@ -53,57 +53,67 @@ header {
   color: var(--accent-lt);
 }
 .tagline {
-  font-size: .85rem;
+  font-size: .82rem;
   color: var(--muted);
   margin-top: .2rem;
-  letter-spacing: .08em;
+  letter-spacing: .09em;
   text-transform: uppercase;
 }
 
-/* ── Card ─────────────────────────────────────────────────────────────────── */
-main { position: relative; z-index: 1; width: 100%; max-width: 580px; }
+/* ── Two-column layout ────────────────────────────────────────────────────── */
+main { position: relative; z-index: 1; width: 100%; max-width: 1060px; }
 
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 1.5rem;
+  align-items: start;
+}
+@media (max-width: 820px) {
+  .layout { grid-template-columns: 1fr; }
+}
+
+/* ── Form card ────────────────────────────────────────────────────────────── */
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 2.5rem 2rem;
+  padding: 2.25rem 2rem;
   box-shadow: 0 0 60px rgba(79,124,255,.07);
 }
-
 .card h1 {
   font-family: var(--font-head);
-  font-size: 1.75rem;
+  font-size: 1.65rem;
   font-weight: 800;
   background: linear-gradient(135deg, var(--text) 40%, var(--accent-lt));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  margin-bottom: .5rem;
+  margin-bottom: .45rem;
 }
 .sub {
   color: var(--muted);
-  font-size: .9rem;
-  line-height: 1.5;
-  margin-bottom: 2rem;
+  font-size: .88rem;
+  line-height: 1.55;
+  margin-bottom: 1.75rem;
 }
 
-/* ── Form ─────────────────────────────────────────────────────────────────── */
+/* ── Form fields ──────────────────────────────────────────────────────────── */
 .row {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1rem;
-  margin-bottom: 1rem;
+  gap: .9rem;
+  margin-bottom: .9rem;
 }
 @media (max-width: 460px) { .row { grid-template-columns: 1fr; } }
 
-.field { display: flex; flex-direction: column; gap: .35rem; }
+.field { display: flex; flex-direction: column; gap: .32rem; }
 
 label {
-  font-size: .78rem;
+  font-size: .75rem;
   font-weight: 500;
   color: var(--muted);
-  letter-spacing: .04em;
+  letter-spacing: .05em;
   text-transform: uppercase;
 }
 
@@ -113,8 +123,8 @@ input, select {
   border-radius: 8px;
   color: var(--text);
   font-family: var(--font-body);
-  font-size: .95rem;
-  padding: .6rem .8rem;
+  font-size: .93rem;
+  padding: .58rem .8rem;
   transition: border-color .2s, box-shadow .2s;
   outline: none;
   -webkit-appearance: none;
@@ -124,7 +134,6 @@ input:focus, select:focus {
   border-color: var(--accent);
   box-shadow: 0 0 0 3px rgba(79,124,255,.15);
 }
-
 select {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237a7f9a' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
@@ -133,21 +142,21 @@ select {
   cursor: pointer;
 }
 
-/* ── Button ───────────────────────────────────────────────────────────────── */
+/* ── Submit button ────────────────────────────────────────────────────────── */
 button[type="submit"] {
   width: 100%;
-  margin-top: 1.25rem;
-  padding: .85rem;
+  margin-top: 1.2rem;
+  padding: .82rem;
   background: var(--accent);
   border: none;
   border-radius: 10px;
   color: #fff;
   font-family: var(--font-head);
-  font-size: 1rem;
+  font-size: .98rem;
   font-weight: 700;
   letter-spacing: .03em;
   cursor: pointer;
-  transition: background .2s, transform .1s, box-shadow .2s;
+  transition: background .2s, transform .12s, box-shadow .2s;
   box-shadow: 0 4px 20px rgba(79,124,255,.35);
 }
 button[type="submit"]:hover:not(:disabled) {
@@ -157,24 +166,23 @@ button[type="submit"]:hover:not(:disabled) {
 }
 button[type="submit"]:disabled { opacity: .6; cursor: not-allowed; }
 
-/* ── Result ───────────────────────────────────────────────────────────────── */
+/* ── Diagnosis result ─────────────────────────────────────────────────────── */
 .result {
-  margin-top: 1.75rem;
+  margin-top: 1.6rem;
   border-radius: 10px;
-  padding: 1.25rem 1.5rem;
+  padding: 1.2rem 1.4rem;
   border: 1px solid var(--border);
   animation: slideIn .35s ease;
 }
 .result.hidden { display: none; }
-
 .result.good  { border-color: var(--good);  background: rgba(34,197,94,.07); }
 .result.fair  { border-color: var(--fair);  background: rgba(245,158,11,.07); }
 .result.poor  { border-color: var(--poor);  background: rgba(239,68,68,.07); }
 .result.error { border-color: var(--poor);  background: rgba(239,68,68,.07); color: var(--poor); }
 
-.result-icon  { font-size: 2rem; margin-bottom: .4rem; }
-.result-label { font-family: var(--font-head); font-size: 1.1rem; font-weight: 700; margin-bottom: .75rem; }
-.result-conf  { font-size: .85rem; color: var(--muted); }
+.result-icon  { font-size: 1.9rem; margin-bottom: .35rem; }
+.result-label { font-family: var(--font-head); font-size: 1.05rem; font-weight: 700; margin-bottom: .7rem; }
+.result-conf  { font-size: .83rem; color: var(--muted); }
 
 .conf-bar {
   margin-top: .4rem;
@@ -190,8 +198,107 @@ button[type="submit"]:disabled { opacity: .6; cursor: not-allowed; }
   transition: width .6s ease;
 }
 
-/* ── Animation ────────────────────────────────────────────────────────────── */
+/* ── Car image panel ──────────────────────────────────────────────────────── */
+.image-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 0 60px rgba(79,124,255,.07);
+  position: sticky;
+  top: 1.5rem;
+}
+
+/* Placeholder state */
+.image-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .75rem;
+  padding: 3.5rem 2rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: .88rem;
+  line-height: 1.55;
+  min-height: 260px;
+}
+.placeholder-icon { font-size: 2.8rem; opacity: .5; }
+
+/* Image wrap */
+.car-image-wrap {
+  display: flex;
+  flex-direction: column;
+}
+.car-image-loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .75rem;
+  padding: 3.5rem 2rem;
+  color: var(--muted);
+  font-size: .85rem;
+  min-height: 260px;
+}
+.spinner {
+  width: 32px; height: 32px;
+  border: 3px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin .8s linear infinite;
+}
+
+/* The actual car photo */
+.car-img {
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  display: block;
+  animation: fadeIn .5s ease;
+}
+
+/* Label below image */
+.car-label {
+  padding: .85rem 1.1rem .3rem;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--text);
+}
+.image-credit {
+  padding: 0 1.1rem .9rem;
+  font-size: .72rem;
+  color: var(--muted);
+}
+
+/* Error state */
+.image-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .75rem;
+  padding: 3.5rem 2rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: .88rem;
+  line-height: 1.55;
+  min-height: 260px;
+}
+
+/* ── Shared hidden util ───────────────────────────────────────────────────── */
+.hidden { display: none !important; }
+
+/* ── Animations ───────────────────────────────────────────────────────────── */
 @keyframes slideIn {
   from { opacity: 0; transform: translateY(10px); }
   to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
 }
