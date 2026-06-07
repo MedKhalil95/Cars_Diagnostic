@@ -5,15 +5,12 @@ services:
     region: frankfurt
     plan: free
 
-    # ── Build ────────────────────────────────────────────────────────────────
     buildCommand: pip install -r requirements.txt
 
-    # ── Start ────────────────────────────────────────────────────────────────
-    # --preload   : loads the Flask app (and model) BEFORE forking workers
-    #               so the port opens fast and Render doesn't time out
-    # --workers 1 : free tier has 512 MB RAM; 2 workers would OOM with torch
-    # --timeout 120: gives the cold-start model load enough time
-    startCommand: gunicorn app:app --workers 1 --threads 2 --timeout 120 --preload --bind 0.0.0.0:$PORT
+    # --preload is removed: it was needed for PyTorch cold-start,
+    # not needed now and slightly increases startup memory on free tier.
+    # --timeout bumped to 60s: scraping multiple sources can be slow.
+    startCommand: gunicorn app:app --workers 1 --threads 4 --timeout 60 --bind 0.0.0.0:$PORT
 
     healthCheckPath: /
 
