@@ -39,6 +39,8 @@ CAR_MODELS: dict[str, list[str]] = {
         "Ciaz",
         "Grand Vitara"
     ],
+    "Fiat": [
+        "Panda", "500", "500X", "500L", "Punto", "Tipo", "Bravo", "Croma", "Ducato", "Scudo", "Fiorino"],
     
     # Add more brands as needed
     "Mazda": [
