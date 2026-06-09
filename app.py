@@ -91,40 +91,26 @@ def predict():
 @app.route("/api/car-image")
 @cache.cached(timeout=86400, query_string=True)
 def car_image():
-    """Get highly accurate car image URL"""
     brand = request.args.get("brand", "").strip()
     model = request.args.get("model", "").strip()
-    year = request.args.get("year", "").strip()
-    
-    if not brand or not model:
-        return jsonify({"error": "brand and model are required"}), 400
-    
+    year  = request.args.get("year",  "").strip()
+
+    if not brand or not model or not year:
+        return jsonify({"error": "brand, model and year are required"}), 400
+
     try:
-        year_int = int(year) if year else None
+        year_int = int(year)
     except ValueError:
-        year_int = None
-    
-    if not year_int:
         return jsonify({"error": "valid year is required"}), 400
-    
+
     from car_image import fetch_car_image_url
     image_url = fetch_car_image_url(brand, model, year_int)
-    
-    if image_url:
-        import urllib.parse
-        proxied_url = "/api/car-image/proxy?url=" + urllib.parse.quote(image_url, safe="")
-        return jsonify({
-            "image_url": proxied_url,
-            "source_url": image_url,
-            "source": "Verified image source",
-            "verified": True
-        })
-    else:
-        return jsonify({
-            "image_url": None,
-            "message": f"Could not find verified image for {brand} {model} {year}"
-        })
 
+    if image_url:
+        # Return the direct CDN URL — browser loads it without going through our proxy
+        return jsonify({"image_url": image_url, "found": True})
+    else:
+        return jsonify({"image_url": None, "found": False})
 @app.route("/api/car-image/proxy")
 def car_image_proxy():
     """Proxy for car images"""

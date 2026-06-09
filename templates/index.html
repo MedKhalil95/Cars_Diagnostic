@@ -8,29 +8,25 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
-    /* ── Reset & base ─────────────────────────────────────────────────────────── */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg:        #0b0d14;
-      --surface:   #13161f;
-      --border:    #232740;
-      --accent:    #4f7cff;
-      --accent-lt: #7fa0ff;
-      --accent-dk: #3a5fd9;
-      --text:      #e8eaf0;
-      --text-muted: #7a7f9a;
-      --good:      #22c55e;
-      --fair:      #f59e0b;
-      --poor:      #ef4444;
-      --info:      #3b82f6;
-      --radius:    14px;
-      --radius-sm: 8px;
-      --font-head: 'Syne', sans-serif;
-      --font-body: 'DM Sans', sans-serif;
-      --shadow-sm: 0 2px 8px rgba(0,0,0,0.2);
-      --shadow-md: 0 4px 20px rgba(0,0,0,0.3);
-      --shadow-glow: 0 0 60px rgba(79,124,255,.1);
+      --bg:          #0b0d14;
+      --surface:     #13161f;
+      --border:      #232740;
+      --accent:      #4f7cff;
+      --accent-lt:   #7fa0ff;
+      --accent-dk:   #3a5fd9;
+      --text:        #e8eaf0;
+      --text-muted:  #7a7f9a;
+      --good:        #22c55e;
+      --fair:        #f59e0b;
+      --poor:        #ef4444;
+      --radius:      14px;
+      --radius-sm:   8px;
+      --font-head:   'Syne', sans-serif;
+      --font-body:   'DM Sans', sans-serif;
+      --shadow-glow: 0 0 60px rgba(79,124,255,.08);
     }
 
     body {
@@ -42,74 +38,48 @@
       flex-direction: column;
       align-items: center;
       padding: 2rem 1.5rem 4rem;
-      position: relative;
       overflow-x: hidden;
     }
 
-    /* ── Background grid ──────────────────────────────────────────────────────── */
     .bg-grid {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      background-image: 
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image:
         linear-gradient(rgba(79,124,255,.04) 1px, transparent 1px),
         linear-gradient(90deg, rgba(79,124,255,.04) 1px, transparent 1px);
       background-size: 40px 40px;
     }
 
-    /* ── Header ───────────────────────────────────────────────────────────────── */
+    /* ── Header ── */
     header {
-      position: relative;
-      z-index: 1;
-      text-align: center;
-      margin-bottom: 2.5rem;
+      position: relative; z-index: 1;
+      text-align: center; margin-bottom: 2.5rem;
     }
-
     .logo {
-      font-family: var(--font-head);
-      font-size: 2rem;
-      font-weight: 800;
+      font-family: var(--font-head); font-size: 2rem; font-weight: 800;
       letter-spacing: -0.5px;
       background: linear-gradient(135deg, var(--text) 30%, var(--accent-lt));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
     }
-
     .tagline {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      margin-top: 0.3rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
+      font-size: 0.78rem; color: var(--text-muted); margin-top: 0.3rem;
+      letter-spacing: 0.12em; text-transform: uppercase;
     }
 
-    /* ── Main layout ───────────────────────────────────────────────────────── */
-    main {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      max-width: 1280px;
-    }
+    /* ── Layout ── */
+    main { position: relative; z-index: 1; width: 100%; max-width: 1280px; }
 
     .layout {
       display: grid;
-      grid-template-columns: 1fr 420px;
+      grid-template-columns: 1fr 380px;
       gap: 1.5rem;
       align-items: start;
     }
-
     @media (max-width: 900px) {
-      .layout {
-        grid-template-columns: 1fr;
-      }
-      body {
-        padding: 1rem;
-      }
+      .layout { grid-template-columns: 1fr; }
+      body { padding: 1rem 1rem 3rem; }
     }
 
-    /* ── Cards ───────────────────────────────────────────────────────────────── */
+    /* ── Card ── */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -117,51 +87,26 @@
       padding: 2rem;
       box-shadow: var(--shadow-glow);
     }
-
-    .card h1 {
-      font-family: var(--font-head);
-      font-size: 1.75rem;
-      font-weight: 800;
+    .card-title {
+      font-family: var(--font-head); font-size: 1.6rem; font-weight: 800;
       background: linear-gradient(135deg, var(--text) 40%, var(--accent-lt));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      margin-bottom: 0.5rem;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      margin-bottom: 0.4rem;
+    }
+    .card-sub {
+      color: var(--text-muted); font-size: 0.875rem;
+      line-height: 1.6; margin-bottom: 1.75rem;
     }
 
-    .sub {
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      line-height: 1.5;
-      margin-bottom: 1.75rem;
-    }
+    /* ── Form ── */
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+    @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
 
-    /* ── Form fields ────────────────────────────────────────────────────────── */
-    .row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-      margin-bottom: 1rem;
-    }
-
-    @media (max-width: 560px) {
-      .row {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 0.35rem;
-    }
+    .field { display: flex; flex-direction: column; gap: 0.35rem; }
 
     label {
-      font-size: 0.7rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
+      font-size: 0.68rem; font-weight: 600; color: var(--text-muted);
+      letter-spacing: 0.07em; text-transform: uppercase;
     }
 
     input, select {
@@ -172,152 +117,71 @@
       font-family: var(--font-body);
       font-size: 0.9rem;
       padding: 0.65rem 0.85rem;
-      transition: all 0.2s ease;
-      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none; width: 100%;
     }
-
-    input::placeholder {
-      color: var(--text-muted);
-      opacity: 0.5;
-    }
-
+    input::placeholder { color: var(--text-muted); opacity: 0.5; }
     input:focus, select:focus {
       border-color: var(--accent);
       box-shadow: 0 0 0 3px rgba(79,124,255,0.15);
     }
-
     select {
-      cursor: pointer;
+      cursor: pointer; appearance: none;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237a7f9a' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
       background-repeat: no-repeat;
       background-position: right 0.85rem center;
-      padding-right: 2rem;
-      appearance: none;
+      padding-right: 2.2rem;
     }
 
-    /* ── Submit button ───────────────────────────────────────────────────────── */
-    button[type="submit"] {
-      width: 100%;
-      margin-top: 1.5rem;
-      padding: 0.9rem;
+    /* ── Submit btn ── */
+    .btn-submit {
+      width: 100%; margin-top: 1.5rem; padding: 0.9rem;
       background: linear-gradient(135deg, var(--accent), var(--accent-dk));
-      border: none;
-      border-radius: 10px;
-      color: #fff;
-      font-family: var(--font-head);
-      font-size: 1rem;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      box-shadow: var(--shadow-sm);
+      border: none; border-radius: 10px;
+      color: #fff; font-family: var(--font-head); font-size: 1rem;
+      font-weight: 700; letter-spacing: 0.03em;
+      cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
     }
-
-    button[type="submit"]:hover:not(:disabled) {
+    .btn-submit:hover:not(:disabled) {
       transform: translateY(-2px);
       box-shadow: 0 6px 28px rgba(79,124,255,0.4);
     }
+    .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
 
-    button[type="submit"]:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-      transform: none;
-    }
-
-    /* ── Result panel ────────────────────────────────────────────────────────── */
+    /* ── Result ── */
     .result {
-      margin-top: 1.5rem;
-      border-radius: 10px;
-      padding: 1.25rem 1.5rem;
-      border: 1px solid var(--border);
+      margin-top: 1.5rem; border-radius: 10px;
+      padding: 1.25rem 1.5rem; border: 1px solid var(--border);
       animation: slideIn 0.35s ease;
     }
+    .result.hidden    { display: none; }
+    .result.good      { border-color: var(--good);  background: rgba(34,197,94,0.07); }
+    .result.fair      { border-color: var(--fair);  background: rgba(245,158,11,0.07); }
+    .result.poor      { border-color: var(--poor);  background: rgba(239,68,68,0.07); }
+    .result.has-error { border-color: var(--poor);  background: rgba(239,68,68,0.07); color: var(--poor); }
 
-    .result.hidden {
-      display: none;
-    }
+    .result-icon  { font-size: 2rem; margin-bottom: 0.5rem; }
+    .result-label { font-family: var(--font-head); font-size: 1.1rem; font-weight: 700; margin-bottom: 0.75rem; }
+    .result-conf  { font-size: 0.85rem; color: var(--text-muted); }
+    .conf-bar  { margin-top: 0.4rem; height: 6px; background: var(--border); border-radius: 99px; overflow: hidden; }
+    .conf-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-lt)); border-radius: 99px; transition: width 0.6s ease; }
 
-    .result.good {
-      border-color: var(--good);
-      background: rgba(34,197,94,0.08);
-    }
-
-    .result.fair {
-      border-color: var(--fair);
-      background: rgba(245,158,11,0.08);
-    }
-
-    .result.poor {
-      border-color: var(--poor);
-      background: rgba(239,68,68,0.08);
-    }
-
-    .result.error {
-      border-color: var(--poor);
-      background: rgba(239,68,68,0.08);
-      color: var(--poor);
-    }
-
-    .result-icon {
-      font-size: 2rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .result-label {
-      font-family: var(--font-head);
-      font-size: 1.1rem;
-      font-weight: 700;
-      margin-bottom: 0.75rem;
-    }
-
-    .result-conf {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-
-    .conf-bar {
-      margin-top: 0.4rem;
-      height: 6px;
-      background: var(--border);
-      border-radius: 99px;
-      overflow: hidden;
-    }
-
-    .conf-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--accent), var(--accent-lt));
-      border-radius: 99px;
-      transition: width 0.6s ease;
-    }
-
-    .issues-list {
-      margin-top: 1rem;
-      padding-top: 1rem;
-      border-top: 1px solid var(--border);
+    .issues-block {
+      margin-top: 1rem; padding-top: 1rem;
+      border-top: 1px solid rgba(122,127,154,0.2);
       font-size: 0.85rem;
     }
+    .issues-block strong { display: block; margin-bottom: 0.5rem; }
+    .issues-block ul { padding-left: 1.25rem; color: var(--text-muted); }
+    .issues-block li { margin-bottom: 0.3rem; }
 
-    .issues-list ul {
-      margin-top: 0.5rem;
-      padding-left: 1.25rem;
-      color: var(--text-muted);
+    .badge {
+      display: inline-block; background: rgba(79,124,255,0.15);
+      padding: 0.2rem 0.6rem; border-radius: 20px;
+      font-size: 0.7rem; margin: 0.2rem 0.3rem 0 0;
     }
 
-    .issues-list li {
-      margin-bottom: 0.3rem;
-    }
-
-    .specs-badge {
-      display: inline-block;
-      background: rgba(79,124,255,0.15);
-      padding: 0.2rem 0.6rem;
-      border-radius: 20px;
-      font-size: 0.7rem;
-      margin-right: 0.5rem;
-      margin-top: 0.5rem;
-    }
-
-    /* ── Image Panel ─────────────────────────────────────────────────────────── */
+    /* ── Image panel ── */
     .image-panel {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -328,141 +192,81 @@
       top: 1.5rem;
     }
 
-    .image-state {
-      min-height: 320px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 1rem;
-      padding: 2rem;
-      text-align: center;
+    /* states */
+    .img-state {
+      min-height: 260px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 0.85rem; padding: 2rem;
+      text-align: center; color: var(--text-muted); font-size: 0.875rem;
     }
-
-    .hidden {
-      display: none !important;
-    }
+    .img-state.hidden { display: none !important; }
+    .state-icon { font-size: 3rem; opacity: 0.4; }
 
     .spinner {
-      width: 48px;
-      height: 48px;
+      width: 42px; height: 42px;
       border: 3px solid var(--border);
       border-top-color: var(--accent);
       border-radius: 50%;
       animation: spin 0.8s linear infinite;
     }
 
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
+    /* loaded image */
+    #imgReady { display: block; }
+    #imgReady.hidden { display: none !important; }
 
-    .car-img {
+    .car-photo {
       width: 100%;
       aspect-ratio: 16/9;
       object-fit: cover;
       display: block;
       animation: fadeIn 0.5s ease;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-
-    .car-label {
-      padding: 0.85rem 1.1rem 0.3rem;
-      font-family: var(--font-head);
-      font-weight: 700;
-      font-size: 1rem;
-      color: var(--text);
-    }
-
-    .image-source {
-      padding: 0 1.1rem;
-      font-size: 0.7rem;
-      color: var(--text-muted);
-    }
-
-    .image-actions {
-      padding: 0.75rem 1.1rem 1rem;
-    }
-
-    .retry-btn, .refresh-btn {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 0.5rem 1.2rem;
-      border-radius: 6px;
-      font-size: 0.8rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .retry-btn:hover, .refresh-btn:hover {
-      background: var(--border);
-      transform: translateY(-1px);
-    }
-
-    .placeholder-icon {
-      font-size: 3.5rem;
-      opacity: 0.5;
-    }
-
-    .loading-message {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-
-    /* ── Tooltips and helpers ────────────────────────────────────────────────── */
-    .info-badge {
-      display: inline-block;
-      width: 16px;
-      height: 16px;
-      background: var(--text-muted);
-      color: var(--bg);
-      border-radius: 50%;
-      font-size: 11px;
-      text-align: center;
-      line-height: 16px;
-      cursor: help;
-      margin-left: 0.3rem;
-    }
-
-    .field-group {
-      position: relative;
-    }
-
-    /* ── Animations ──────────────────────────────────────────────────────────── */
-    @keyframes slideIn {
-      from {
-        opacity: 0;
-        transform: translateY(10px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    /* ── Scrollbar ───────────────────────────────────────────────────────────── */
-    ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
-    }
-
-    ::-webkit-scrollbar-track {
       background: var(--bg);
     }
 
-    ::-webkit-scrollbar-thumb {
-      background: var(--border);
-      border-radius: 4px;
+    .img-meta {
+      padding: 0.85rem 1.1rem 0.25rem;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 0.5rem;
     }
+    .img-car-name {
+      font-family: var(--font-head); font-weight: 700; font-size: 0.95rem;
+    }
+    .img-refresh-btn {
+      background: var(--bg); border: 1px solid var(--border);
+      color: var(--text-muted); border-radius: 6px;
+      padding: 0.3rem 0.65rem; font-size: 0.75rem;
+      cursor: pointer; transition: all 0.2s; white-space: nowrap; flex-shrink: 0;
+    }
+    .img-refresh-btn:hover { border-color: var(--accent); color: var(--accent-lt); }
 
-    ::-webkit-scrollbar-thumb:hover {
-      background: var(--accent);
+    .img-source {
+      padding: 0 1.1rem 1rem;
+      font-size: 0.68rem; color: var(--text-muted);
     }
+    .img-source a { color: var(--accent-lt); text-decoration: none; }
+    .img-source a:hover { text-decoration: underline; }
+
+    /* not-found state inside ready block */
+    .img-not-found {
+      min-height: 200px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 0.6rem; padding: 1.5rem 2rem;
+      text-align: center; color: var(--text-muted); font-size: 0.85rem;
+    }
+    .img-not-found .state-icon { font-size: 2.5rem; }
+
+    /* ── Animations ── */
+    @keyframes spin    { to { transform: rotate(360deg); } }
+    @keyframes slideIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes fadeIn  { from { opacity:0; } to { opacity:1; } }
+
+    /* ── Scrollbar ── */
+    ::-webkit-scrollbar       { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
   </style>
 </head>
 <body>
@@ -471,18 +275,18 @@
 
   <header>
     <div class="logo">⬡ AutoDiag</div>
-    <p class="tagline">Real-Time AI Engine Health Analysis</p>
+    <p class="tagline">Real-Time Engine Health Analysis</p>
   </header>
 
   <main>
     <div class="layout">
 
-      <!-- ── Left: Form Card ─────────────────────────────────────────────────── -->
+      <!-- ── Left: Form ── -->
       <div class="card">
-        <h1>Diagnose Your Engine</h1>
-        <p class="sub">
-          Enter your vehicle's current readings for an instant health assessment 
-          based on real manufacturer specifications and industry standards.
+        <h1 class="card-title">Diagnose Your Engine</h1>
+        <p class="card-sub">
+          Enter your vehicle details and current sensor readings for an instant
+          health assessment based on real manufacturer specifications and OBD-II standards.
         </p>
 
         <form id="diagForm">
@@ -514,7 +318,8 @@
             </div>
             <div class="field">
               <label for="year">Year</label>
-              <input type="number" id="year" name="year" placeholder="e.g. 2020" min="1990" max="2025" required>
+              <input type="number" id="year" name="year"
+                     placeholder="e.g. 2020" min="1990" max="2025" required>
             </div>
           </div>
 
@@ -562,294 +367,268 @@
             </div>
           </div>
 
-          <button type="submit" id="submitBtn">
-            <span class="btn-text">🔍 Run Real-Time Diagnosis</span>
-            <span class="btn-spinner" hidden>⚙️ Analyzing real data...</span>
+          <button type="submit" id="submitBtn" class="btn-submit">
+            <span id="btnText">🔍 Run Diagnosis</span>
+            <span id="btnSpinner" hidden>⚙️ Analyzing…</span>
           </button>
         </form>
 
         <div id="result" class="result hidden" aria-live="polite"></div>
       </div>
 
-      <!-- ── Right: Image Panel with Enhanced States ──────────────────────────── -->
-      <div class="image-panel" id="imagePanel">
-        
-        <!-- Loading State -->
-        <div class="image-state hidden" id="imageLoading">
+      <!-- ── Right: Image Panel ── -->
+      <div class="image-panel">
+
+        <!-- Placeholder (nothing selected yet) -->
+        <div class="img-state" id="imgPlaceholder">
+          <div class="state-icon">🚗</div>
+          <p>Select brand, model &amp; year<br>to load your car image</p>
+        </div>
+
+        <!-- Loading spinner -->
+        <div class="img-state hidden" id="imgLoading">
           <div class="spinner"></div>
-          <div class="loading-message">Searching for car images...</div>
+          <span id="imgLoadingMsg">Searching Wikimedia…</span>
         </div>
-        
-        <!-- Error State with Retry -->
-        <div class="image-state hidden" id="imageError">
-          <div class="placeholder-icon">🔍</div>
-          <p>Could not load image for this car</p>
-          <button type="button" id="retryImageBtn" class="retry-btn">⟳ Try Again</button>
-        </div>
-        
-        <!-- Placeholder State -->
-        <div class="image-state" id="imagePlaceholder">
-          <div class="placeholder-icon">🚗</div>
-          <p>Select Brand, Model & Year<br>to see your car</p>
-        </div>
-        
-        <!-- Success State -->
-        <div class="image-state hidden" id="imageSuccess">
-          <img id="carImg" src="" alt="Car photo" class="car-img" />
-          <div class="car-label" id="carLabel"></div>
-          <div class="image-source" id="imageSource"></div>
-          <div class="image-actions">
-            <button type="button" id="refreshImageBtn" class="refresh-btn">⟳ Refresh Image</button>
+
+        <!-- Result (image found OR not found) -->
+        <div id="imgReady" class="hidden">
+
+          <!-- Image found -->
+          <div id="imgFound">
+            <img id="carPhoto" src="" alt="Car photo" class="car-photo" />
+            <div class="img-meta">
+              <span class="img-car-name" id="carLabel"></span>
+              <button type="button" class="img-refresh-btn" id="refreshBtn">⟳ New photo</button>
+            </div>
+            <div class="img-source">
+              📷 Photo via <a id="wikiLink" href="#" target="_blank" rel="noopener">Wikimedia Commons</a>
+              &nbsp;·&nbsp; free &amp; openly licensed
+            </div>
           </div>
+
+          <!-- Image not found -->
+          <div id="imgNotFound" class="img-not-found" style="display:none;">
+            <div class="state-icon">🔍</div>
+            <p id="imgNotFoundMsg">No photo found for this car.</p>
+            <p style="font-size:0.78rem;">Try a different model or year.</p>
+          </div>
+
         </div>
+
       </div>
-    </div>
+
+    </div><!-- /layout -->
   </main>
 
   <script>
-    // ── Car Models Mapping (injected from Flask) ────────────────────────────────
+    // ── Car models from Flask ───────────────────────────────────────────────────
     const CAR_MODELS = {{ car_models | tojson }};
-    
-    // ── DOM References ──────────────────────────────────────────────────────────
-    const brandSel = document.getElementById("brand");
-    const modelSel = document.getElementById("model");
-    const yearInput = document.getElementById("year");
-    const form = document.getElementById("diagForm");
-    const resultDiv = document.getElementById("result");
-    const submitBtn = document.getElementById("submitBtn");
-    const btnText = submitBtn.querySelector(".btn-text");
-    const btnSpinner = submitBtn.querySelector(".btn-spinner");
-    
-    // Image Manager Class for Robust Image Handling
-    class CarImageManager {
-      constructor() {
-        this.brandSel = brandSel;
-        this.modelSel = modelSel;
-        this.yearInput = yearInput;
-        
-        this.states = {
-          placeholder: document.getElementById("imagePlaceholder"),
-          loading: document.getElementById("imageLoading"),
-          error: document.getElementById("imageError"),
-          success: document.getElementById("imageSuccess")
-        };
-        
-        this.carImg = document.getElementById("carImg");
-        this.carLabel = document.getElementById("carLabel");
-        this.imageSource = document.getElementById("imageSource");
-        
-        this.currentQuery = "";
-        this.retryCount = 0;
-        this.maxRetries = 3;
-        this.loadTimeout = null;
-        
-        this.setupEventListeners();
-      }
-      
-      setupEventListeners() {
-        this.brandSel.addEventListener("change", () => this.loadImage());
-        this.modelSel.addEventListener("change", () => this.loadImage());
-        this.yearInput.addEventListener("input", () => this.debounceLoadImage());
-        
-        const retryBtn = document.getElementById("retryImageBtn");
-        if (retryBtn) retryBtn.addEventListener("click", () => this.loadImage(true));
-        
-        const refreshBtn = document.getElementById("refreshImageBtn");
-        if (refreshBtn) refreshBtn.addEventListener("click", () => this.loadImage(true));
-      }
-      
-      debounceLoadImage() {
-        if (this.loadTimeout) clearTimeout(this.loadTimeout);
-        this.loadTimeout = setTimeout(() => this.loadImage(), 500);
-      }
-      
-      async loadImage(forceRefresh = false) {
-        const brand = this.brandSel.value.trim();
-        const model = this.modelSel.value.trim();
-        const year = this.yearInput.value.trim();
-        
-        if (!brand || !model || !year) {
-          this.showState('placeholder');
-          return;
-        }
-        
-        const query = `${brand}|${model}|${year}`;
-        
-        if (!forceRefresh && query === this.currentQuery) {
-          return;
-        }
-        
-        this.currentQuery = query;
-        this.showState('loading');
-        this.retryCount = 0;
-        this.updateLoadingMessage("Searching for images...");
-        
-        // Update label
-        this.carLabel.textContent = `${year} ${brand} ${model}`;
-        
-        await this.fetchImage(brand, model, year);
-      }
-      
-      updateLoadingMessage(message) {
-        const loadingDiv = this.states.loading;
-        if (loadingDiv) {
-          const msgSpan = loadingDiv.querySelector('.loading-message');
-          if (msgSpan) msgSpan.textContent = message;
-        }
-      }
-      
-      async fetchImage(brand, model, year, isRetry = false) {
-        try {
-          const params = new URLSearchParams({ brand, model, year });
-          if (isRetry) params.append('_t', Date.now());
-          
-          const response = await fetch(`/api/car-image?${params}`);
-          const data = await response.json();
-          
-          if (data.image_url) {
-            await this.testImageLoad(data.image_url);
-            this.carImg.src = data.image_url;
-            this.imageSource.textContent = data.source || "Image from web sources";
-            this.showState('success');
-          } else {
-            throw new Error('No image URL returned');
-          }
-        } catch (error) {
-          console.warn('Image load error:', error);
-          
-          if (this.retryCount < this.maxRetries) {
-            this.retryCount++;
-            this.updateLoadingMessage(`Retry ${this.retryCount}/${this.maxRetries}...`);
-            await new Promise(resolve => setTimeout(resolve, 1000));
-            await this.fetchImage(brand, model, year, true);
-          } else {
-            this.showState('error');
-          }
-        }
-      }
-      
-      testImageLoad(url) {
-        return new Promise((resolve, reject) => {
-          const img = new Image();
-          img.onload = () => resolve(true);
-          img.onerror = () => reject(new Error('Image failed to load'));
-          img.src = url;
-        });
-      }
-      
-      showState(stateName) {
-        Object.keys(this.states).forEach(key => {
-          if (this.states[key]) {
-            this.states[key].classList.add('hidden');
-          }
-        });
-        
-        if (this.states[stateName]) {
-          this.states[stateName].classList.remove('hidden');
-        }
-      }
-    }
-    
-    // ── Populate Models Dropdown ────────────────────────────────────────────────
-    function populateModels(brand, selectedModel = null) {
+
+    // ── DOM refs ────────────────────────────────────────────────────────────────
+    const brandSel   = document.getElementById("brand");
+    const modelSel   = document.getElementById("model");
+    const yearInput  = document.getElementById("year");
+    const form       = document.getElementById("diagForm");
+    const resultDiv  = document.getElementById("result");
+    const submitBtn  = document.getElementById("submitBtn");
+    const btnText    = document.getElementById("btnText");
+    const btnSpinner = document.getElementById("btnSpinner");
+
+    // image panel
+    const imgPlaceholder  = document.getElementById("imgPlaceholder");
+    const imgLoading      = document.getElementById("imgLoading");
+    const imgLoadingMsg   = document.getElementById("imgLoadingMsg");
+    const imgReady        = document.getElementById("imgReady");
+    const imgFound        = document.getElementById("imgFound");
+    const imgNotFound     = document.getElementById("imgNotFound");
+    const imgNotFoundMsg  = document.getElementById("imgNotFoundMsg");
+    const carPhoto        = document.getElementById("carPhoto");
+    const carLabel        = document.getElementById("carLabel");
+    const wikiLink        = document.getElementById("wikiLink");
+    const refreshBtn      = document.getElementById("refreshBtn");
+
+    // ── Populate models ─────────────────────────────────────────────────────────
+    function populateModels(brand) {
       const models = CAR_MODELS[brand] || [];
       modelSel.innerHTML = "";
-      
-      if (models.length === 0) {
-        const opt = document.createElement("option");
-        opt.value = "";
-        opt.textContent = "— no models listed —";
-        opt.disabled = true;
-        modelSel.appendChild(opt);
+      if (!models.length) {
+        const o = document.createElement("option");
+        o.value = ""; o.textContent = "— no models listed —"; o.disabled = true;
+        modelSel.appendChild(o);
         return;
       }
-      
       models.forEach(m => {
-        const opt = document.createElement("option");
-        opt.value = m;
-        opt.textContent = m;
-        if (selectedModel && m === selectedModel) opt.selected = true;
-        modelSel.appendChild(opt);
+        const o = document.createElement("option");
+        o.value = m; o.textContent = m;
+        modelSel.appendChild(o);
       });
     }
-    
-    // Initialize form
+
     populateModels(brandSel.value);
-    brandSel.addEventListener("change", () => populateModels(brandSel.value));
-    
-    // Initialize Image Manager
-    let carImageManager;
-    document.addEventListener('DOMContentLoaded', () => {
-      carImageManager = new CarImageManager();
+    brandSel.addEventListener("change", () => {
+      populateModels(brandSel.value);
+      scheduleImageLoad();
     });
-    
-    // ── Form Submission with Real Analysis ──────────────────────────────────────
+
+    // ── Image panel state helpers ───────────────────────────────────────────────
+    function showState(name) {
+      imgPlaceholder.classList.add("hidden");
+      imgLoading.classList.add("hidden");
+      imgReady.classList.add("hidden");
+      if (name === "placeholder") imgPlaceholder.classList.remove("hidden");
+      if (name === "loading")     imgLoading.classList.remove("hidden");
+      if (name === "ready")       imgReady.classList.remove("hidden");
+    }
+
+    function showFound(src, label, sourceUrl) {
+      carPhoto.src       = src;
+      carLabel.textContent = label;
+      wikiLink.href      = sourceUrl || "https://commons.wikimedia.org";
+      imgFound.style.display    = "";
+      imgNotFound.style.display = "none";
+      showState("ready");
+    }
+
+    function showNotFound(label) {
+      imgNotFoundMsg.textContent = `No photo found for "${label}".`;
+      imgFound.style.display    = "none";
+      imgNotFound.style.display = "";
+      showState("ready");
+    }
+
+    // ── Fetch image from backend ────────────────────────────────────────────────
+    let currentKey = "";
+    let debounceTimer = null;
+
+    function scheduleImageLoad() {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(loadImage, 500);
+    }
+
+    async function loadImage() {
+      const brand = brandSel.value.trim();
+      const model = modelSel.value.trim();
+      const year  = yearInput.value.trim();
+
+      if (!brand || !model || !year || year.length < 4) {
+        showState("placeholder");
+        return;
+      }
+
+      const key = `${brand}|${model}|${year}`;
+      if (key === currentKey) return;   // nothing changed
+      currentKey = key;
+
+      const label = `${year} ${brand} ${model}`;
+      imgLoadingMsg.textContent = `Searching for ${brand} ${model}…`;
+      showState("loading");
+
+      try {
+        const params = new URLSearchParams({ brand, model, year });
+        const res    = await fetch(`/api/car-image?${params}`);
+        const data   = await res.json();
+
+        // abort if user already changed selection while we were waiting
+        if (currentKey !== key) return;
+
+        if (data.image_url) {
+          // preload the image before revealing panel
+          await preloadImage(data.image_url);
+          if (currentKey !== key) return;
+          // source_url for the Wikimedia link; fall back to generic search
+          const sourceUrl = data.source_url ||
+            `https://commons.wikimedia.org/w/index.php?search=${encodeURIComponent(label)}&ns6=1`;
+          showFound(data.image_url, label, sourceUrl);
+        } else {
+          showNotFound(label);
+        }
+      } catch (err) {
+        console.warn("Image fetch error:", err);
+        if (currentKey === key) showNotFound(label);
+      }
+    }
+
+    function preloadImage(src) {
+      return new Promise(resolve => {
+        const img = new Image();
+        img.onload  = resolve;
+        img.onerror = resolve;   // resolve anyway — proxy will show broken img gracefully
+        img.src = src;
+      });
+    }
+
+    // ── Refresh: clear cache key and reload ─────────────────────────────────────
+    refreshBtn.addEventListener("click", () => {
+      currentKey = "";
+      loadImage();
+    });
+
+    // ── Wire up inputs ──────────────────────────────────────────────────────────
+    modelSel.addEventListener("change", scheduleImageLoad);
+    yearInput.addEventListener("input",  scheduleImageLoad);
+
+    // ── Diagnosis form ──────────────────────────────────────────────────────────
     const STATUS_ICONS = { Good: "✅", Fair: "⚠️", Poor: "❌" };
     const STATUS_CLASS = { Good: "good", Fair: "fair", Poor: "poor" };
-    
+
     form.addEventListener("submit", async e => {
       e.preventDefault();
-      
-      resultDiv.classList.add("hidden");
-      btnText.hidden = true;
+
+      resultDiv.className = "result hidden";
+      btnText.hidden    = true;
       btnSpinner.hidden = false;
       submitBtn.disabled = true;
-      
-      const formData = new FormData(form);
+
       const payload = {};
-      for (const [key, value] of formData.entries()) {
-        payload[key] = value;
-      }
-      
+      new FormData(form).forEach((v, k) => { payload[k] = v; });
+
       try {
-        const response = await fetch("/predict", {
+        const res  = await fetch("/predict", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
+          body: JSON.stringify(payload),
         });
-        
-        const data = await response.json();
-        
+        const data = await res.json();
+
         if (data.error) {
-          resultDiv.className = "result error";
+          resultDiv.className = "result has-error";
           resultDiv.innerHTML = `<strong>⚠️ Error:</strong> ${data.error}`;
         } else {
           const icon = STATUS_ICONS[data.prediction] || "🔍";
-          const cls = STATUS_CLASS[data.prediction] || "";
-          
+          const cls  = STATUS_CLASS[data.prediction]  || "";
+
           let issuesHtml = "";
-          if (data.issues && data.issues.length > 0) {
+          if (data.issues && data.issues.length) {
             issuesHtml = `
-              <div class="issues-list">
-                <strong>⚠️ Identified Issues:</strong>
-                <ul>
-                  ${data.issues.map(issue => `<li>${issue}</li>`).join('')}
-                </ul>
-              </div>
-            `;
+              <div class="issues-block">
+                <strong>⚠️ Identified issues</strong>
+                <ul>${data.issues.map(i => `<li>${i}</li>`).join("")}</ul>
+              </div>`;
           }
-          
+
           let specsHtml = "";
-          if (data.real_specs && Object.keys(data.real_specs).length > 0) {
-            const specs = data.real_specs;
+          if (data.real_specs && Object.keys(data.real_specs).length) {
+            const s = data.real_specs;
             specsHtml = `
-              <div class="issues-list">
-                <strong>📊 Manufacturer Specifications:</strong>
-                <div style="margin-top: 0.5rem;">
-                  ${specs.horsepower ? `<span class="specs-badge">HP: ${specs.horsepower}</span>` : ''}
-                  ${specs.torque ? `<span class="specs-badge">Torque: ${specs.torque} Nm</span>` : ''}
-                  ${specs.engine_cc ? `<span class="specs-badge">Engine: ${specs.engine_cc} cc</span>` : ''}
+              <div class="issues-block">
+                <strong>📊 Manufacturer specs</strong>
+                <div>
+                  ${s.horsepower ? `<span class="badge">HP: ${s.horsepower}</span>` : ""}
+                  ${s.torque     ? `<span class="badge">Torque: ${s.torque} Nm</span>` : ""}
+                  ${s.engine_cc  ? `<span class="badge">Engine: ${s.engine_cc} cc</span>` : ""}
                 </div>
-              </div>
-            `;
+              </div>`;
           }
-          
+
           resultDiv.className = `result ${cls}`;
           resultDiv.innerHTML = `
             <div class="result-icon">${icon}</div>
             <div class="result-label">
-              Engine Health: <strong>${data.prediction}</strong>
-              ${data.score ? `<span style="font-size:0.8rem;"> (Score: ${data.score}/10)</span>` : ''}
+              Engine health: <strong>${data.prediction}</strong>
+              ${data.score !== undefined
+                ? `<span style="font-size:.78rem;opacity:.7;"> (score ${data.score})</span>`
+                : ""}
             </div>
             <div class="result-conf">
               Confidence: ${data.confidence}%
@@ -859,19 +638,19 @@
             </div>
             ${issuesHtml}
             ${specsHtml}
-            <div class="issues-list" style="margin-top:0.75rem; font-size:0.7rem; color:var(--text-muted); border-top-color:rgba(122,127,154,0.3);">
-              ℹ️ Analysis based on real manufacturer specifications and OBD-II standards
-            </div>
-          `;
+            <div class="issues-block" style="font-size:.7rem;color:var(--text-muted);">
+              ℹ️ Based on real manufacturer specs and OBD-II thresholds
+            </div>`;
         }
-      } catch (error) {
-        console.error("Diagnosis error:", error);
-        resultDiv.className = "result error";
-        resultDiv.innerHTML = "❌ Could not reach the server. Please check your connection and try again.";
+      } catch (err) {
+        console.error(err);
+        resultDiv.className = "result has-error";
+        resultDiv.innerHTML = "❌ Could not reach the server. Check your connection and try again.";
       } finally {
-        btnText.hidden = false;
+        btnText.hidden    = false;
         btnSpinner.hidden = true;
         submitBtn.disabled = false;
+        resultDiv.classList.remove("hidden");
       }
     });
   </script>
