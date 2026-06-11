@@ -39,6 +39,23 @@ CAR_MODELS: dict[str, list[str]] = {
         "Ciaz",
         "Grand Vitara"
     ],
+    "Citroen": [
+        "C1", "C3", "C4", "C5", "C6", "C8", "Berlingo", "Jumpy",
+        "Spacetourer", "Dispatch", "E-Berlingo", "E-Jumpy",
+    ]
+    ,
+    "Opel": [
+        "Adam", "Agila", "Astra", "Corsa", "Insignia", "Mokka", "Crossland", "Grandland", "Zafira", "Combo",
+    ],  
+    "Nissan": [
+        "Micra", "Note", "Almera", "Sentra", "Altima", "Maxima", "Juke",
+        "Qashqai", "X-Trail", "Rogue", "Pathfinder", "Navara", "Frontier",
+        "Leaf", "GT-R",
+    ],"Mitsubishi": [
+        "Attrage","Space Star", "Mirage", "Lancer", "Outlander", "ASX", "Pajero",
+        "Eclipse Cross", "Triton", "L200", "i-MiEV",
+    ]
+    ,
     "Fiat": [
         "Panda", "500", "500X", "500L", "Punto", "Tipo", "Bravo", "Croma", "Ducato", "Scudo", "Fiorino"],
     
