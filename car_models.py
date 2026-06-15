@@ -4,6 +4,18 @@ Import CAR_MODELS in app.py and pass it to the template.
 """
 
 CAR_MODELS: dict[str, list[str]] = {
+    "BYD":[
+        "F0", "F3", "F6", "G3", "G6", "S6", "Tang", "Song", "Yuan"
+    ],
+    "Chery":[
+        "QQ", "Tiggo", "Arrizo", "Fulwin", "Arrizo 5", "Arrizo 7", "Tiggo 1", "Tiggo 2", "Tiggo 3", "Tiggo 5", "Tiggo 7"
+    ],
+    "Geely":[
+        "Emgrand", "Atlas", "Coolray", "Panda", "Okavango", "Xingyue", "Preface", "Emgrand X7", "Emgrand X3"
+    ],
+    "Great Wall":[
+        "Haval H2", "Haval H6", "Haval H9", "Wingle 5", "Wingle 7", "Poer", "Coolbear", "C30", "C50"
+    ],
     "Toyota": [
         "Aygo", "Yaris", "Corolla", "Camry", "Prius", "C-HR", "RAV4",
         "Land Cruiser", "Hilux", "Auris", "Avensis", "Verso", "Fortuner",
