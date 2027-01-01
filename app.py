@@ -89,11 +89,10 @@ def predict():
 
 
 @app.route("/api/car-image")
-@cache.cached(timeout=86400, query_string=True)
 def car_image():
-    brand = request.args.get("brand", "").strip()
-    model = request.args.get("model", "").strip()
-    year  = request.args.get("year",  "").strip()
+    brand = " ".join(request.args.get("brand", "").split())
+    model = " ".join(request.args.get("model", "").split())
+    year = request.args.get("year", "").strip()
 
     if not brand or not model or not year:
         return jsonify({"error": "brand, model and year are required"}), 400
@@ -103,14 +102,18 @@ def car_image():
     except ValueError:
         return jsonify({"error": "valid year is required"}), 400
 
+    cache_key = f"car-image:{brand.casefold()}:{model.casefold()}:{year_int}"
+    image_url = cache.get(cache_key)
+    if image_url:
+        return jsonify({"image_url": image_url, "found": True})
+
     from car_image import fetch_car_image_url
     image_url = fetch_car_image_url(brand, model, year_int)
 
     if image_url:
-        # Return the direct CDN URL — browser loads it without going through our proxy
+        cache.set(cache_key, image_url, timeout=86400)
         return jsonify({"image_url": image_url, "found": True})
-    else:
-        return jsonify({"image_url": None, "found": False})
+    return jsonify({"image_url": None, "found": False})
 @app.route("/api/car-image/proxy")
 def car_image_proxy():
     """Proxy for car images"""
@@ -171,4 +174,4 @@ def get_car_specs():
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=False)
